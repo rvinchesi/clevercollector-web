@@ -42,11 +42,42 @@ type ScreenBlock = {
 
 const INTRO_COPY = [
   "CleverCollector curates blog and video content links for collector communities and allows collectors to engage with each other and/or just enjoy great industry content refreshed several times a day.",
-  "CleverCollector started out as a place for watch lovers to scroll the latest blog and video news about the world of watch collecting, but I've expanded it to offer the same curated news feeds for Car collectors, Vinyl record collectors, Pipe and tobacco enthusiasts, and Whisky enthusiasts. Soon to come is a Wine enthusiast ecosystem, and then Sneakers, and more over time.",
+  "CleverCollector started out as a place for watch lovers to scroll the latest blog and video news about the world of watch collecting, but I've expanded it to offer the same curated news feeds for Car collectors, Vinyl record collectors, Pipe and tobacco enthusiasts, Whisky enthusiasts, and Wine lovers—with Sneakers and more ecosystems over time.",
   "But it's more than just a curated news and video scroll for each ecosystem: it's a place to catalog your watch collection (or car collection, etc) by brand and model, and create a wish list, and then find stories about those particular items from databases that stretch back 15 or more years. If a particular vintage car caught your eye, you could add it to your wish list and then find blog links from the leading car blogs about that specific car. There are over 200,000 story links in the car database, all tagged by make and model. Each ecosystem has brand / model tagging that opens up a world of rich collector content.",
   "CleverCollector also has two ways to share content with other enthusiasts: a community scroll, much like Instagram, where users post images of their collection and whatever else interests them, and a Forums section where users post longer-form threaded discussions about topics of interest.",
   "After building and curating these databases of links, adding a bit of extra fun was easy: If you're feeling lucky, CleverCollector can reach into the archive and serve up a random story link, random video link, or random story link about a brand you care about — a deep dive you might never have found on your own, from a publication you didn't know to search.",
 ] as const;
+
+const WINE_ECO_COPY =
+  "The new Wine ecosystem brings powerful AI to your cellar. Snap a photo of a wine label—or upload one from your library—and get instant identification plus insights about that bottle. As you build your collection, CleverCollector analyzes your cellar: see which bottles are in their prime drinking window, which to open now or soon, and which may be past peak, with aging guidance tailored to what you actually own.";
+
+const WINE_LAUNCH_SCREENS: ScreenItem[] = [
+  {
+    label: "Wine News",
+    alt: "CleverCollector Wine — curated news home screen",
+    src: "/assets/screens/wine-news.jpg",
+  },
+  {
+    label: "My Cellar",
+    alt: "CleverCollector Wine — My Cellar bottle grid",
+    src: "/assets/screens/wine-my-cellar.jpg",
+  },
+  {
+    label: "Cellar Analysis",
+    alt: "CleverCollector Wine — Cellar Analysis hub",
+    src: "/assets/screens/wine-cellar-analysis.jpg",
+  },
+  {
+    label: "Drink Now / Soon",
+    alt: "CleverCollector Wine — Drink Now or Soon with aging insights",
+    src: "/assets/screens/wine-drink-now-soon.jpg",
+  },
+  {
+    label: "Videos & Podcasts",
+    alt: "CleverCollector Wine — Videos and Podcasts feed",
+    src: "/assets/screens/wine-videos-podcasts.jpg",
+  },
+];
 
 const SCREEN_BLOCKS: ScreenBlock[] = [
   {
@@ -80,6 +111,11 @@ const SCREEN_BLOCKS: ScreenBlock[] = [
         label: "Vinyl",
         alt: "CleverCollector Vinyl — News home",
         src: "/assets/screens/vinyl-news.png",
+      },
+      {
+        label: "Wine",
+        alt: "CleverCollector Wine — News home",
+        src: "/assets/screens/wine-news.jpg",
       },
     ],
   },
@@ -336,6 +372,17 @@ export default function AppScreensSection() {
         </div>
         <div className={`mt-5 ${SECTION_BODY_CLASS}`}>
           <p>{INTRO_COPY[0]}</p>
+          <h3 className={`mt-8 md:mt-10 ${SECTION_TITLE_CLASS}`}>
+            NEW Ecosystem just launched: WINE
+          </h3>
+          <p className="mt-4 md:mt-5">{WINE_ECO_COPY}</p>
+          <div className="-mx-6 mt-6 overflow-x-auto px-6 md:mx-0 md:mt-8 md:overflow-x-visible">
+            <ul className="flex w-max items-start gap-4 md:grid md:w-full md:grid-cols-3 md:gap-5 lg:grid-cols-5">
+              {WINE_LAUNCH_SCREENS.map((item) => (
+                <ScreenTile key={item.label} {...item} />
+              ))}
+            </ul>
+          </div>
           <p className="mt-6 md:mt-7">{INTRO_COPY[1]}</p>
           <p className="mt-6 md:mt-7">{INTRO_COPY[2]}</p>
           <p className="mt-6 md:mt-7">{INTRO_COPY[3]}</p>

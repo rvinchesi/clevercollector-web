@@ -54,8 +54,8 @@ const verticals: VerticalTile[] = [
   },
   {
     title: "Wine",
-    status: "Coming Soon",
-    live: false,
+    status: "Available Now",
+    live: true,
     imageSrc: "/assets/ecosystem/ecosystem-picker-wine.png",
     imageAlt: "Wine — ecosystem picker art",
   },
