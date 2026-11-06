@@ -17,6 +17,8 @@ type ScreenItem = {
   /** Wide composite screenshots (e.g. Get Lucky flow with arrows) */
   width?: number;
   height?: number;
+  /** White frame + glow on dark/ruby panels */
+  elevatedOnDark?: boolean;
 };
 
 type ComparisonImage = {
@@ -252,8 +254,22 @@ const SCREEN_BLOCKS: ScreenBlock[] = [
 
 const SCREEN_GRID_CLASS = "md:grid-cols-3";
 
-function ScreenTile({ label, alt, src, width, height }: ScreenItem) {
+const screenImageFrame =
+  "border border-black/10 shadow-lg shadow-black/25";
+/** Sets shots off from deep red / dark backgrounds — soft white bloom, not a thick rim. */
+const screenImageFrameOnDark =
+  "border border-black/20 shadow-[0_0_42px_rgba(255,255,255,0.33),0_0_72px_rgba(255,255,255,0.12),0_10px_28px_rgba(0,0,0,0.45)]";
+
+function ScreenTile({
+  label,
+  alt,
+  src,
+  width,
+  height,
+  elevatedOnDark,
+}: ScreenItem) {
   const isComposite = width != null && height != null;
+  const imageFrameClass = elevatedOnDark ? screenImageFrameOnDark : screenImageFrame;
 
   return (
     <li
@@ -272,8 +288,8 @@ function ScreenTile({ label, alt, src, width, height }: ScreenItem) {
             height={height ?? 844}
             className={
               isComposite
-                ? "h-auto w-full max-w-none rounded-2xl border border-black/10 object-contain shadow-lg shadow-black/25"
-                : "h-auto w-full rounded-2xl border border-black/10 object-cover object-top shadow-lg shadow-black/25"
+                ? `h-auto w-full max-w-none rounded-2xl object-contain ${imageFrameClass}`
+                : `h-auto w-full rounded-2xl object-cover object-top ${imageFrameClass}`
             }
             sizes={
               isComposite
@@ -372,16 +388,37 @@ export default function AppScreensSection() {
         </div>
         <div className={`mt-5 ${SECTION_BODY_CLASS}`}>
           <p>{INTRO_COPY[0]}</p>
-          <h3 className={`mt-8 md:mt-10 ${SECTION_TITLE_CLASS}`}>
-            NEW Ecosystem just launched: WINE
-          </h3>
-          <p className="mt-4 md:mt-5">{WINE_ECO_COPY}</p>
-          <div className="-mx-6 mt-6 overflow-x-auto px-6 md:mx-0 md:mt-8 md:overflow-x-visible">
-            <ul className="flex w-max items-start gap-4 md:grid md:w-full md:grid-cols-3 md:gap-5 lg:grid-cols-5">
-              {WINE_LAUNCH_SCREENS.map((item) => (
-                <ScreenTile key={item.label} {...item} />
-              ))}
-            </ul>
+          <div className="relative mt-8 overflow-hidden rounded-2xl border border-white/25 shadow-[0_12px_40px_rgba(40,0,10,0.45)] md:mt-10">
+            {/* Ruby base + depth (saturation ramps from bright to deep) */}
+            <div
+              className="pointer-events-none absolute inset-0 bg-[linear-gradient(165deg,#9e1638_0%,#6e0e26_42%,#3d060f_100%)]"
+              aria-hidden
+            />
+            {/* Sheen — diagonal highlight (metallic “shine”) */}
+            <div
+              className="pointer-events-none absolute -left-[18%] -top-[25%] h-[85%] w-[70%] rotate-[12deg] bg-[linear-gradient(125deg,rgba(255,228,236,0.42)_0%,rgba(255,255,255,0.08)_38%,transparent_62%)]"
+              aria-hidden
+            />
+            <div
+              className="pointer-events-none absolute -bottom-[20%] -right-[10%] h-1/2 w-1/2 bg-[radial-gradient(ellipse_at_center,rgba(200,40,80,0.35)_0%,transparent_65%)]"
+              aria-hidden
+            />
+            <div className="relative z-10 px-5 py-7 md:px-8 md:py-9">
+              <h3
+                className={`font-heading text-3xl font-semibold text-[#fde8d0] [text-shadow:0_1px_2px_rgba(0,0,0,0.35)] md:text-4xl`}>
+                NEW Ecosystem just launched: WINE
+              </h3>
+              <p className="mt-4 leading-[1.2] text-white/95 md:mt-5 md:text-xl">
+                {WINE_ECO_COPY}
+              </p>
+              <div className="-mx-6 mt-6 overflow-x-auto px-6 md:mx-0 md:mt-8 md:overflow-x-visible">
+                <ul className="flex w-max items-start gap-4 md:grid md:w-full md:grid-cols-3 md:gap-5 lg:grid-cols-5">
+                  {WINE_LAUNCH_SCREENS.map((item) => (
+                    <ScreenTile key={item.label} {...item} elevatedOnDark />
+                  ))}
+                </ul>
+              </div>
+            </div>
           </div>
           <p className="mt-6 md:mt-7">{INTRO_COPY[1]}</p>
           <p className="mt-6 md:mt-7">{INTRO_COPY[2]}</p>
