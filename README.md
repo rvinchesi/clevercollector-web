@@ -1,5 +1,15 @@
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
+## Supabase (Wine Check)
+
+Create `clevercollector-web/.env.local` (not committed) with:
+
+- `NEXT_PUBLIC_SUPABASE_URL`
+- `NEXT_PUBLIC_SUPABASE_ANON_KEY`
+- `SUPABASE_SERVICE_ROLE_KEY` (server-only — never expose to the client)
+
+Add the same three variables in Vercel → Settings → Environment Variables for production.
+
 ## Getting Started
 
 First, run the development server:
